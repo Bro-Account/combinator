@@ -29,6 +29,9 @@ combinator = "combinator.cli:main"
 [project.gui-scripts]
 combinator-gui = "combinator.gui:run"
 
+[project.optional-dependencies]
+dev = ["pillow>=10"]
+
 [tool.setuptools]
 packages = ["combinator", "combinator.gui"]
 

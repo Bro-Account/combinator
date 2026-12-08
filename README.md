@@ -1,5 +1,7 @@
 # Combinator
 
+[![tests](https://github.com/Bro-Account/combinator/actions/workflows/tests.yml/badge.svg)](https://github.com/Bro-Account/combinator/actions/workflows/tests.yml)
+
 Combinator generates lists of arrangements (permutations/variations) and
 selections (combinations) of a set of elements, with or without repetition, and
 builds the Cartesian product of two lists.
@@ -110,11 +112,26 @@ Run the test suite (standard library only):
 python -m unittest -v
 ```
 
-Translation catalogs live in `combinator/locales/`. After editing a `.po`
-file, compile it into the binary `.mo` catalog:
+Check that the translation catalogs are in sync with the source (CI runs this
+too):
 
 ```console
+python tools/update_po.py --check
+```
+
+After adding new `_()` strings, update and compile the catalogs:
+
+```console
+python tools/update_po.py
+# fill in the new msgstr entries in combinator/locales/*/LC_MESSAGES/*.po
 python tools/compile_po.py combinator/locales/de/LC_MESSAGES/combinator.po
+```
+
+Regenerate the README screenshots (Windows, needs `pip install -e .[dev]` for
+Pillow):
+
+```console
+python tools/screenshots.py
 ```
 
 ## License

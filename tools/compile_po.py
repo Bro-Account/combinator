@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import ast
+import io
 import struct
 from pathlib import Path
 
@@ -58,8 +59,19 @@ def _unquote(part: str) -> str:
     return ast.literal_eval(part)
 
 
+def build_mo(entries: dict[str, str]) -> bytes:
+    """Return *entries* encoded as a gettext .mo file."""
+    buffer = io.BytesIO()
+    _write_mo(entries, buffer)
+    return buffer.getvalue()
+
+
 def write_mo(entries: dict[str, str], path: Path) -> None:
     """Write *entries* as a gettext .mo file."""
+    path.write_bytes(build_mo(entries))
+
+
+def _write_mo(entries: dict[str, str], stream) -> None:
     items = sorted(entries.items(), key=lambda item: item[0].encode("utf-8"))
     count = len(items)
 
@@ -82,27 +94,26 @@ def write_mo(entries: dict[str, str], path: Path) -> None:
         value_table.append((len(value), offset))
         offset += len(value) + 1
 
-    with path.open("wb") as stream:
-        stream.write(
-            struct.pack(
-                "<7I",
-                MAGIC,
-                0,
-                count,
-                key_table_offset,
-                value_table_offset,
-                0,
-                0,
-            )
+    stream.write(
+        struct.pack(
+            "<7I",
+            MAGIC,
+            0,
+            count,
+            key_table_offset,
+            value_table_offset,
+            0,
+            0,
         )
-        for length, string_offset in key_table:
-            stream.write(struct.pack("<2I", length, string_offset))
-        for length, string_offset in value_table:
-            stream.write(struct.pack("<2I", length, string_offset))
-        for key in keys:
-            stream.write(key + b"\0")
-        for value in values:
-            stream.write(value + b"\0")
+    )
+    for length, string_offset in key_table:
+        stream.write(struct.pack("<2I", length, string_offset))
+    for length, string_offset in value_table:
+        stream.write(struct.pack("<2I", length, string_offset))
+    for key in keys:
+        stream.write(key + b"\0")
+    for value in values:
+        stream.write(value + b"\0")
 
 
 def main() -> int:
