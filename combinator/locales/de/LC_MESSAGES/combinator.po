@@ -1,0 +1,170 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Combinator 0.1.0\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "A × B"
+msgstr "A × B"
+
+msgid "Add"
+msgstr "Hinzufügen"
+
+msgid "After each solution:"
+msgstr "Nach jeder Lösung:"
+
+msgid "All files"
+msgstr "Alle Dateien"
+
+msgid "Arrangement (order matters)"
+msgstr "Anordnung (Reihenfolge zählt)"
+
+msgid "Before each solution:"
+msgstr "Vor jeder Lösung:"
+
+msgid "Between elements:"
+msgstr "Zwischen Elementen:"
+
+msgid "Browse…"
+msgstr "Durchsuchen…"
+
+msgid "Cancel"
+msgstr "Abbrechen"
+
+msgid "Cartesian product"
+msgstr "Kartesisches Produkt"
+
+msgid "Choose element file"
+msgstr "Elementdatei wählen"
+
+msgid "Choose output file"
+msgstr "Ausgabedatei wählen"
+
+msgid "Clear"
+msgstr "Leeren"
+
+msgid "Close"
+msgstr "Schließen"
+
+msgid "Combinator"
+msgstr "Combinator"
+
+msgid "Could not create the file: {error}"
+msgstr "Die Datei konnte nicht erstellt werden: {error}"
+
+msgid "Could not read the file: {error}"
+msgstr "Die Datei konnte nicht gelesen werden: {error}"
+
+msgid "Delete"
+msgstr "Löschen"
+
+msgid "Done"
+msgstr "Fertig"
+
+msgid "Elements"
+msgstr "Elemente"
+
+msgid "Error"
+msgstr "Fehler"
+
+msgid "Estimated size:"
+msgstr "Geschätzter Speicherbedarf:"
+
+msgid "Every character will be added as one element:"
+msgstr "Jedes Zeichen wird als einzelnes Element hinzugefügt:"
+
+msgid "Exit"
+msgstr "Beenden"
+
+msgid "Generate"
+msgstr "Erzeugen"
+
+msgid "Import elements"
+msgstr "Elemente importieren"
+
+msgid "Import…"
+msgstr "Importieren…"
+
+msgid "Invalid input"
+msgstr "Ungültige Eingabe"
+
+msgid "Left file:"
+msgstr "Linke Datei:"
+
+msgid "Mode"
+msgstr "Modus"
+
+msgid "Multi input"
+msgstr "Mehrfacheingabe"
+
+msgid "Multi…"
+msgstr "Mehrfach…"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Output file:"
+msgstr "Ausgabedatei:"
+
+msgid "Overwrite file?"
+msgstr "Datei überschreiben?"
+
+msgid "Please check the elements and the length range."
+msgstr "Bitte Elemente und Längenbereich prüfen."
+
+msgid "Please choose both input files."
+msgstr "Bitte beide Eingabedateien wählen."
+
+msgid "Preview"
+msgstr "Vorschau"
+
+msgid "Right file:"
+msgstr "Rechte Datei:"
+
+msgid "Save as…"
+msgstr "Speichern unter…"
+
+msgid "Selection (order does not matter)"
+msgstr "Auswahl (Reihenfolge zählt nicht)"
+
+msgid "Separators"
+msgstr "Trennzeichen"
+
+msgid "Showing the first {shown} of {total} solutions:"
+msgstr "Angezeigt werden die ersten {shown} von {total} Lösungen:"
+
+msgid "Solution length"
+msgstr "Lösungslänge"
+
+msgid "Solutions:"
+msgstr "Lösungen:"
+
+msgid "Text files"
+msgstr "Textdateien"
+
+msgid "The file already exists. Do you want to overwrite it?"
+msgstr "Die Datei existiert bereits. Soll sie überschrieben werden?"
+
+msgid "The file was created successfully."
+msgstr "Die Datei wurde erfolgreich erstellt."
+
+msgid "Umlauts"
+msgstr "Umlaute"
+
+msgid "and at most"
+msgstr "und höchstens"
+
+msgid "at least"
+msgstr "mindestens"
+
+msgid "elements"
+msgstr "Elemente"
+
+msgid "with repetition"
+msgstr "mit Wiederholung"
+
+msgid "without repetition"
+msgstr "ohne Wiederholung"

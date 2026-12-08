@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "combinator"
+version = "0.1.0"
+description = "Generate arrangements, selections and Cartesian products of elements"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "GPL-3.0-only"
+authors = [{ name = "Hannes Rannes" }]
+keywords = ["combinatorics", "permutations", "combinations", "cartesian product"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Mathematics",
+]
+
+[project.urls]
+Homepage = "https://sourceforge.net/projects/combinator/"
+
+[project.scripts]
+combinator = "combinator.cli:main"
+
+[project.gui-scripts]
+combinator-gui = "combinator.gui:run"
+
+[tool.setuptools]
+packages = ["combinator", "combinator.gui"]
+
+[tool.setuptools.package-data]
+combinator = [
+    "locales/*/LC_MESSAGES/*.po",
+    "locales/*/LC_MESSAGES/*.mo",
+]
