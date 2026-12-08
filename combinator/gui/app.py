@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import tkinter as tk
 from pathlib import Path
-from tkinter import filedialog, messagebox, ttk
+from tkinter import filedialog, ttk
 
 from ..core import (
     InvalidSpecError,
@@ -14,7 +14,13 @@ from ..core import (
 )
 from ..i18n import _
 from .cartesian import CartesianDialog
-from .common import choose_save_path, read_elements, update_preview, write_spec
+from .common import (
+    StatusBar,
+    choose_save_path,
+    read_elements,
+    update_preview,
+    write_spec,
+)
 from .multi_input import MultiInputDialog
 from .preview import PreviewDialog
 
@@ -215,7 +221,7 @@ class CombinatorApp(tk.Tk):
 
         # Actions ------------------------------------------------------
         action_frame = ttk.Frame(self)
-        action_frame.grid(row=6, column=0, sticky="ew", padx=8, pady=(4, 8))
+        action_frame.grid(row=6, column=0, sticky="ew", padx=8, pady=(4, 4))
         ttk.Button(
             action_frame, text=_("A × B"), command=self._open_cartesian
         ).pack(side="left")
@@ -228,6 +234,9 @@ class CombinatorApp(tk.Tk):
         ttk.Button(
             action_frame, text=_("Preview"), command=self._preview
         ).pack(side="right", padx=(0, 4))
+
+        self.status = StatusBar(self)
+        self.status.grid(row=7, column=0, sticky="ew", padx=8, pady=(0, 8))
 
     def _attach_traces(self) -> None:
         self.mode_var.trace_add("write", lambda *_: self._mode_changed())
@@ -348,8 +357,12 @@ class CombinatorApp(tk.Tk):
         )
         if not path:
             return
-        elements = read_elements(self, path)
-        if elements is None:
+        try:
+            elements = read_elements(path)
+        except OSError as exc:
+            self.status.show(
+                _("Could not read the file: {error}").format(error=exc), "error"
+            )
             return
         self._directory = str(Path(path).parent)
         self.elements.extend(elements)
@@ -373,10 +386,8 @@ class CombinatorApp(tk.Tk):
     def _preview(self) -> None:
         spec = self._build_spec()
         if spec is None:
-            messagebox.showerror(
-                _("Invalid input"),
-                _("Please check the elements and the length range."),
-                parent=self,
+            self.status.show(
+                _("Please check the elements and the length range."), "error"
             )
             return
         PreviewDialog(self, spec)
@@ -384,10 +395,8 @@ class CombinatorApp(tk.Tk):
     def _generate(self) -> None:
         spec = self._build_spec()
         if spec is None:
-            messagebox.showerror(
-                _("Invalid input"),
-                _("Please check the elements and the length range."),
-                parent=self,
+            self.status.show(
+                _("Please check the elements and the length range."), "error"
             )
             return
 
@@ -398,7 +407,7 @@ class CombinatorApp(tk.Tk):
                 return
             self.output_var.set(path)
 
-        write_spec(self, spec, path)
+        write_spec(self, spec, path, self.status)
 
 
 def run() -> int:

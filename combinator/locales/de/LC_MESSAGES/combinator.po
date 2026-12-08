@@ -34,6 +34,12 @@ msgstr "Durchsuchen…"
 msgid "Cancel"
 msgstr "Abbrechen"
 
+msgid "Cancelled."
+msgstr "Abgebrochen."
+
+msgid "Cancelling…"
+msgstr "Wird abgebrochen…"
+
 msgid "Cartesian product"
 msgstr "Kartesisches Produkt"
 
@@ -61,14 +67,8 @@ msgstr "Die Datei konnte nicht gelesen werden: {error}"
 msgid "Delete"
 msgstr "Löschen"
 
-msgid "Done"
-msgstr "Fertig"
-
 msgid "Elements"
 msgstr "Elemente"
-
-msgid "Error"
-msgstr "Fehler"
 
 msgid "Estimated size:"
 msgstr "Geschätzter Speicherbedarf:"
@@ -82,14 +82,14 @@ msgstr "Beenden"
 msgid "Generate"
 msgstr "Erzeugen"
 
+msgid "Generating"
+msgstr "Erzeugen"
+
 msgid "Import elements"
 msgstr "Elemente importieren"
 
 msgid "Import…"
 msgstr "Importieren…"
-
-msgid "Invalid input"
-msgstr "Ungültige Eingabe"
 
 msgid "Left file:"
 msgstr "Linke Datei:"
@@ -153,6 +153,12 @@ msgstr "Die Datei wurde erfolgreich erstellt."
 
 msgid "Umlauts"
 msgstr "Umlaute"
+
+msgid "Writing the output file…"
+msgstr "Ausgabedatei wird geschrieben…"
+
+msgid "Writing {written} of {total} solutions…"
+msgstr "Schreibe {written} von {total} Lösungen…"
 
 msgid "and at most"
 msgstr "und höchstens"

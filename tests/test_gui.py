@@ -13,6 +13,7 @@ class GuiImportTests(unittest.TestCase):
         from combinator.gui.cartesian import CartesianDialog
         from combinator.gui.multi_input import MultiInputDialog
         from combinator.gui.preview import PreviewDialog
+        from combinator.gui.progress import ProgressDialog
 
         self.assertTrue(callable(run))
         for widget in (
@@ -20,6 +21,7 @@ class GuiImportTests(unittest.TestCase):
             CartesianDialog,
             MultiInputDialog,
             PreviewDialog,
+            ProgressDialog,
         ):
             self.assertTrue(widget)
 

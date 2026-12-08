@@ -4,11 +4,12 @@ from __future__ import annotations
 
 import tkinter as tk
 from pathlib import Path
-from tkinter import filedialog, messagebox, ttk
+from tkinter import filedialog, ttk
 
 from ..core import CartesianSpec, InvalidSpecError, Separators
 from ..i18n import _
 from .common import (
+    StatusBar,
     center_on_parent,
     choose_save_path,
     read_elements,
@@ -125,6 +126,9 @@ class CartesianDialog(tk.Toplevel):
             side="right", padx=(0, 4)
         )
 
+        self.status = StatusBar(frame)
+        self.status.grid(row=6, column=0, columnspan=3, sticky="ew", pady=(4, 0))
+
     def _choose_file(self, side: str) -> None:
         path = filedialog.askopenfilename(
             parent=self,
@@ -135,8 +139,12 @@ class CartesianDialog(tk.Toplevel):
         if not path:
             return
 
-        elements = read_elements(self, path)
-        if elements is None:
+        try:
+            elements = read_elements(path)
+        except OSError as exc:
+            self.status.show(
+                _("Could not read the file: {error}").format(error=exc), "error"
+            )
             return
 
         self._directory = str(Path(path).parent)
@@ -175,22 +183,14 @@ class CartesianDialog(tk.Toplevel):
     def _preview(self) -> None:
         spec = self._spec()
         if spec is None:
-            messagebox.showerror(
-                _("Invalid input"),
-                _("Please choose both input files."),
-                parent=self,
-            )
+            self.status.show(_("Please choose both input files."), "error")
             return
         PreviewDialog(self, spec)
 
     def _generate(self) -> None:
         spec = self._spec()
         if spec is None:
-            messagebox.showerror(
-                _("Invalid input"),
-                _("Please choose both input files."),
-                parent=self,
-            )
+            self.status.show(_("Please choose both input files."), "error")
             return
 
         path = self.output_var.get().strip()
@@ -200,4 +200,4 @@ class CartesianDialog(tk.Toplevel):
                 return
             self.output_var.set(path)
 
-        write_spec(self, spec, path)
+        write_spec(self, spec, path, self.status)

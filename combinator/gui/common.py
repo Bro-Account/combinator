@@ -4,11 +4,42 @@ from __future__ import annotations
 
 import tkinter as tk
 from pathlib import Path
-from tkinter import filedialog, messagebox
+from tkinter import filedialog, messagebox, ttk
 
 from ..core import Spec, format_count, format_size
 from ..files import read_element_lines
 from ..i18n import _
+from ..output import write_spec_to_file
+
+ASYNC_THRESHOLD = 20_000
+
+
+class StatusBar(ttk.Frame):
+    """One-line status area for transient messages instead of modal boxes."""
+
+    def __init__(self, master: tk.Misc) -> None:
+        super().__init__(master)
+        style = ttk.Style(self)
+        style.configure("StatusSuccess.TLabel", foreground="#1a7f37")
+        style.configure("StatusError.TLabel", foreground="#b42318")
+
+        self._label = ttk.Label(self, anchor="w")
+        self._label.pack(fill="x")
+        self._after_id: str | None = None
+
+    def show(self, message: str, kind: str = "info", timeout: int = 8000) -> None:
+        style = {
+            "success": "StatusSuccess.TLabel",
+            "error": "StatusError.TLabel",
+        }.get(kind, "TLabel")
+        self._label.configure(text=message, style=style)
+        if self._after_id is not None:
+            self.after_cancel(self._after_id)
+        self._after_id = self.after(timeout, self.clear) if timeout else None
+
+    def clear(self) -> None:
+        self._after_id = None
+        self._label.configure(text="")
 
 
 def center_on_parent(window: tk.Toplevel, parent: tk.Misc) -> None:
@@ -31,17 +62,9 @@ def update_preview(spec: Spec | None, count_var, size_var) -> None:
         size_var.set(format_size(spec.estimated_output_bytes()))
 
 
-def read_elements(parent, path: str) -> list[str] | None:
-    """Read element lines, showing an error dialog on failure."""
-    try:
-        return read_element_lines(Path(path))
-    except OSError as exc:
-        messagebox.showerror(
-            _("Error"),
-            _("Could not read the file: {error}").format(error=exc),
-            parent=parent,
-        )
-        return None
+def read_elements(path: str) -> list[str]:
+    """Read element lines from *path*; raises OSError on failure."""
+    return read_element_lines(Path(path))
 
 
 def choose_save_path(
@@ -57,7 +80,9 @@ def choose_save_path(
     )
 
 
-def write_spec(parent, spec: Spec, path: str) -> bool:
+def write_spec(
+    parent, spec: Spec, path: str, status: StatusBar
+) -> bool:
     """Write all solutions to *path*, asking before overwriting."""
     target = Path(path)
     if target.exists() and not messagebox.askyesno(
@@ -67,19 +92,32 @@ def write_spec(parent, spec: Spec, path: str) -> bool:
     ):
         return False
 
+    if spec.solution_count() > ASYNC_THRESHOLD:
+        from .progress import ProgressDialog
+
+        dialog = ProgressDialog(parent, spec, target)
+        parent.wait_window(dialog)
+        if dialog.succeeded:
+            status.show(_("The file was created successfully."), "success")
+            return True
+        if dialog.error is not None:
+            status.show(
+                _("Could not create the file: {error}").format(
+                    error=dialog.error
+                ),
+                "error",
+            )
+        else:
+            status.show(_("Cancelled."), "info")
+        return False
+
     try:
-        with target.open("w", encoding="utf-8", newline="") as stream:
-            for solution in spec.solutions():
-                stream.write(solution)
+        write_spec_to_file(spec, target)
     except OSError as exc:
-        messagebox.showerror(
-            _("Error"),
-            _("Could not create the file: {error}").format(error=exc),
-            parent=parent,
+        status.show(
+            _("Could not create the file: {error}").format(error=exc), "error"
         )
         return False
 
-    messagebox.showinfo(
-        _("Done"), _("The file was created successfully."), parent=parent
-    )
+    status.show(_("The file was created successfully."), "success")
     return True
