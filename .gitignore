@@ -11,3 +11,6 @@ venv/
 .ruff_cache/
 .idea/
 .vscode/
+
+# personal notes and other non-public material
+local/
